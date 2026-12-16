@@ -1,0 +1,24 @@
+{
+  "id": "world_cloudflare_os",
+  "interface_type": "world",
+  "role": "service",
+  "direction": "outbound",
+  "source_names": [
+    "cloudflare_os"
+  ],
+  "interface_driver_ref": "cloudflare_os_life",
+  "interface_driver_config": {
+    "endpoint_url": "https://workshop.example.invalid/gatekeeper/octopus/deliveries",
+    "secret_env": "CLOUDFLARE_OS_DELIVERY_SECRET",
+    "required_marks": [
+      "artifact.digest.verified"
+    ],
+    "max_payload_bytes": 8388608,
+    "request_timeout_seconds": 30,
+    "retry_backoff_seconds": 2,
+    "retry_backoff_cap_seconds": 300,
+    "verified_index_limit": 50000,
+    "delivered_index_limit": 50000,
+    "poll_seconds": 1
+  }
+}
